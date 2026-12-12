@@ -50,9 +50,9 @@ function coin(mint: Pubkey): Coin {
 function liquidation(state: BotState, mint: Pubkey, tokens: bigint): number {
   const c = state.curves.get(mint);
   if (!c || tokens <= 0n) return 0;
-  const vq = Number(c.virtual_quote_reserves);
-  const vt = Number(c.virtual_token_reserves);
-  return (vq * Number(tokens)) / (vt + Number(tokens));
+  const virtualQuote = Number(c.virtual_quote_reserves);
+  const virtualToken = Number(c.virtual_token_reserves);
+  return (virtualQuote * Number(tokens)) / (virtualToken + Number(tokens));
 }
 
 function onBatch(state: BotState, batch: Batch): OrderInput[] {
